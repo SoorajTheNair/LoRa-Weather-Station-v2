@@ -1,0 +1,14 @@
+../Core/Src/main.c:44:6:BME280_Read_Calib	64	static
+../Core/Src/main.c:75:6:BME280_Init	32	static
+../Core/Src/main.c:91:6:BME280_Read_Raw	48	static
+../Core/Src/main.c:102:7:BME280_Comp_Temp	40	static
+../Core/Src/main.c:112:7:BME280_Comp_Press	40	static
+../Core/Src/main.c:133:7:BME280_Comp_Hum	56	static
+../Core/Src/main.c:149:6:BH1750_Init	24	static
+../Core/Src/main.c:155:7:BH1750_Read_Lux	24	static
+../Core/Src/main.c:166:5:main	184	static
+../Core/Src/main.c:204:6:SystemClock_Config	96	static
+../Core/Src/main.c:243:13:MX_I2C1_Init	8	static
+../Core/Src/main.c:270:13:MX_USART2_UART_Init	8	static
+../Core/Src/main.c:288:13:MX_GPIO_Init	16	static
+../Core/Src/main.c:294:6:Error_Handler	4	static,ignoring_inline_asm

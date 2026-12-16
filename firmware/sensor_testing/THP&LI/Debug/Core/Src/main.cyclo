@@ -1,0 +1,14 @@
+../Core/Src/main.c:44:6:BME280_Read_Calib	1
+../Core/Src/main.c:75:6:BME280_Init	1
+../Core/Src/main.c:91:6:BME280_Read_Raw	1
+../Core/Src/main.c:102:7:BME280_Comp_Temp	1
+../Core/Src/main.c:112:7:BME280_Comp_Press	2
+../Core/Src/main.c:133:7:BME280_Comp_Hum	3
+../Core/Src/main.c:149:6:BH1750_Init	1
+../Core/Src/main.c:155:7:BH1750_Read_Lux	1
+../Core/Src/main.c:166:5:main	1
+../Core/Src/main.c:204:6:SystemClock_Config	4
+../Core/Src/main.c:243:13:MX_I2C1_Init	4
+../Core/Src/main.c:270:13:MX_USART2_UART_Init	2
+../Core/Src/main.c:288:13:MX_GPIO_Init	1
+../Core/Src/main.c:294:6:Error_Handler	1
