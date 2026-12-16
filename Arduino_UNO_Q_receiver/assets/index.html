@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LoRa Weather Station</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <h1>LoRa Weather Station</h1>
+      <div class="header-right">
+        <span id="conn-dot" class="dot offline"></span>
+        <span id="conn-text">connecting…</span>
+      </div>
+    </header>
+
+    <nav class="tabs">
+      <button class="tab active" data-tab="weather">Weather</button>
+      <button class="tab" data-tab="link">LoRa Link</button>
+      <button class="tab" data-tab="database">Database</button>
+    </nav>
+
+    <div class="range-bar">
+      <label for="range">History window</label>
+      <select id="range">
+        <option value="15">15 min</option>
+        <option value="60" selected>1 hour</option>
+        <option value="360">6 hours</option>
+        <option value="1440">24 hours</option>
+        <option value="10080">7 days</option>
+      </select>
+      <span id="last-seen" class="muted">no packet yet</span>
+    </div>
+
+    <!-- ------------------------- weather dashboard ------------------------- -->
+    <main id="weather" class="panel active">
+      <section class="cards">
+        <div class="card" style="--accent: var(--series-temperature)">
+          <span class="label">Temperature</span>
+          <span class="value"><span id="v-temperature">–</span><span class="unit">°C</span></span>
+        </div>
+        <div class="card" style="--accent: var(--series-humidity)">
+          <span class="label">Humidity</span>
+          <span class="value"><span id="v-humidity">–</span><span class="unit">%</span></span>
+        </div>
+        <div class="card" style="--accent: var(--series-pressure)">
+          <span class="label">Pressure</span>
+          <span class="value"><span id="v-pressure">–</span><span class="unit">hPa</span></span>
+        </div>
+        <div class="card" style="--accent: var(--series-light)">
+          <span class="label">Light</span>
+          <span class="value"><span id="v-light">–</span><span class="unit">lx</span></span>
+        </div>
+        <div class="card" style="--accent: var(--series-ph)">
+          <span class="label">Rainwater pH</span>
+          <span class="value"><span id="v-ph">–</span></span>
+        </div>
+        <div class="card" style="--accent: var(--series-wind_speed)">
+          <span class="label">Wind speed</span>
+          <span class="value"><span id="v-wind_speed">–</span><span class="unit">m/s</span></span>
+        </div>
+        <div class="card" style="--accent: var(--series-rain_mm)">
+          <span class="label">Rainfall (since boot)</span>
+          <span class="value"><span id="v-rain_mm">–</span><span class="unit">mm</span></span>
+        </div>
+      </section>
+
+      <section class="charts">
+        <div class="chart-box">
+          <div class="chart-title">Temperature (°C)</div>
+          <canvas data-series="temperature" data-color="--series-temperature" data-unit="°C"></canvas>
+        </div>
+        <div class="chart-box">
+          <div class="chart-title">Humidity (%)</div>
+          <canvas data-series="humidity" data-color="--series-humidity" data-unit="%"></canvas>
+        </div>
+        <div class="chart-box">
+          <div class="chart-title">Pressure (hPa)</div>
+          <canvas data-series="pressure" data-color="--series-pressure" data-unit="hPa"></canvas>
+        </div>
+        <div class="chart-box">
+          <div class="chart-title">Light (lx)</div>
+          <canvas data-series="light" data-color="--series-light" data-unit="lx"></canvas>
+        </div>
+        <div class="chart-box">
+          <div class="chart-title">Rainwater pH</div>
+          <canvas data-series="ph" data-color="--series-ph" data-unit="pH"></canvas>
+        </div>
+        <div class="chart-box">
+          <div class="chart-title">Wind speed (m/s)</div>
+          <canvas data-series="wind_speed" data-color="--series-wind_speed" data-unit="m/s"></canvas>
+        </div>
+        <div class="chart-box">
+          <div class="chart-title">Rainfall since boot (mm)</div>
+          <canvas data-series="rain_mm" data-color="--series-rain_mm" data-unit="mm"></canvas>
+        </div>
+      </section>
+    </main>
+
+    <!-- ------------------------ link quality dashboard ---------------------- -->
+    <main id="link" class="panel">
+      <section class="cards">
+        <div class="card" style="--accent: var(--series-rssi)">
+          <span class="label">RSSI</span>
+          <span class="value"><span id="v-rssi">–</span><span class="unit">dBm</span></span>
+          <span id="rssi-quality" class="muted">–</span>
+        </div>
+        <div class="card" style="--accent: var(--series-snr)">
+          <span class="label">SNR</span>
+          <span class="value"><span id="v-snr">–</span><span class="unit">dB</span></span>
+        </div>
+        <div class="card">
+          <span class="label">Packets received</span>
+          <span class="value"><span id="v-packets">0</span></span>
+        </div>
+        <div class="card">
+          <span class="label">Dropped / errors</span>
+          <span class="value"><span id="v-bad">0</span></span>
+        </div>
+        <div class="card">
+          <span class="label">Node TX mode</span>
+          <span class="value small-value"><span id="v-mode">–</span></span>
+        </div>
+      </section>
+
+      <section class="charts">
+        <div class="chart-box wide">
+          <div class="chart-title">RSSI (dBm)</div>
+          <canvas data-series="rssi" data-color="--series-rssi" data-unit="dBm"></canvas>
+        </div>
+        <div class="chart-box wide">
+          <div class="chart-title">SNR (dB)</div>
+          <canvas data-series="snr" data-color="--series-snr" data-unit="dB"></canvas>
+        </div>
+      </section>
+
+      <section class="radio-state">
+        <div class="chart-title">Radio state</div>
+        <p id="radio-status" class="muted">waiting for the sketch…</p>
+        <p class="muted small">
+          865.0 MHz · SF9 · BW 125 kHz · CR 4/7 · sync word 0x12 · CRC on ·
+          SX1262 on NSS D10, DIO1 D8, RST D4, BUSY D2
+        </p>
+      </section>
+    </main>
+
+    <!-- ----------------------------- database ------------------------------ -->
+    <main id="database" class="panel">
+      <section class="cards">
+        <div class="card">
+          <span class="label">Rows stored</span>
+          <span class="value"><span id="db-rows">–</span></span>
+        </div>
+        <div class="card">
+          <span class="label">Database size</span>
+          <span class="value"><span id="db-size">–</span></span>
+        </div>
+        <div class="card">
+          <span class="label">Oldest reading</span>
+          <span class="value small-value"><span id="db-first">–</span></span>
+        </div>
+        <div class="card">
+          <span class="label">Newest reading</span>
+          <span class="value small-value"><span id="db-last">–</span></span>
+        </div>
+      </section>
+
+      <section class="chart-box">
+        <div class="chart-title">Download</div>
+        <div class="row">
+          <label for="export-range">Range</label>
+          <select id="export-range">
+            <option value="60">Last hour</option>
+            <option value="1440">Last 24 hours</option>
+            <option value="10080">Last 7 days</option>
+            <option value="all" selected>Everything</option>
+          </select>
+          <button id="btn-csv" class="btn">Download CSV</button>
+          <button id="btn-json" class="btn">Download JSON</button>
+          <span id="export-note" class="muted"></span>
+        </div>
+        <p class="muted small">
+          The database file itself lives on the board at
+          <code id="db-file">data/weather-station.db</code> — table <code>readings</code>.
+        </p>
+      </section>
+
+      <section class="chart-box">
+        <div class="chart-title">SQL console (read-only)</div>
+        <textarea id="sql" spellcheck="false">SELECT ts, temperature, humidity, pressure, ph, wind_speed, rain_mm, rssi
+FROM readings
+ORDER BY ts_ms DESC
+LIMIT 50;</textarea>
+        <div class="row">
+          <button id="btn-run" class="btn primary">Run query</button>
+          <button class="btn ghost snippet" data-sql="SELECT COUNT(*) AS rows, MIN(ts) AS first, MAX(ts) AS last FROM readings;">Summary</button>
+          <button class="btn ghost snippet" data-sql="SELECT strftime('%Y-%m-%d %H:00', ts) AS hour, ROUND(AVG(temperature),2) AS avg_temp, ROUND(AVG(humidity),2) AS avg_hum, ROUND(AVG(pressure),2) AS avg_press FROM readings GROUP BY hour ORDER BY hour DESC LIMIT 48;">Hourly averages</button>
+          <button class="btn ghost snippet" data-sql="SELECT ts, rssi, snr FROM readings ORDER BY rssi ASC LIMIT 20;">Weakest packets</button>
+          <button id="btn-clear" class="btn danger">Delete all readings</button>
+        </div>
+        <div id="sql-message" class="muted"></div>
+        <div class="table-wrap">
+          <table id="sql-table"></table>
+        </div>
+        <div class="row">
+          <button id="btn-result-csv" class="btn" disabled>Download these results as CSV</button>
+        </div>
+      </section>
+    </main>
+
+    <div id="tooltip" class="tooltip"></div>
+
+    <script src="libs/socket.io.min.js"></script>
+    <script src="libs/arduino.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
