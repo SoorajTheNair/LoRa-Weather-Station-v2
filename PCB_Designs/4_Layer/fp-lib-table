@@ -1,0 +1,4 @@
+(fp_lib_table
+  (version 7)
+  (lib (name "LoRa SX1262")(type "KiCad")(uri "${KIPRJMOD}/LoRa SX1262.pretty")(options "")(descr ""))
+)

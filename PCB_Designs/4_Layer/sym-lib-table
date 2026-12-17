@@ -1,0 +1,4 @@
+(sym_lib_table
+  (version 7)
+  (lib (name "LoRa_SX1262")(type "KiCad")(uri "${KIPRJMOD}/LoRa_SX1262.kicad_sym")(options "")(descr ""))
+)
