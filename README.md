@@ -244,7 +244,7 @@ cd LoRa-Weather-Station-v2
 
 ### 2. STM32 sensor node
 
-Import the [STM32CubeIDE project](firmware/Sensor_Node_Final) using **File → Import → Existing Projects into Workspace** and inspect [Sensor_Node_Final.ioc](firmware/Sensor_Node_Final/Sensor_Node_Final.ioc).
+Import the [STM32CubeIDE project](firmware/lora_transmitter_node) using **File → Import → Existing Projects into Workspace** and inspect [Sensor_Node_Final.ioc](firmware/lora_transmitter_node/lora_transmitter_node.ioc).
 
 > **Repository status:** The uploaded STM32 project's main.c currently contains only generated initialization code and an empty application loop. The integrated transmitter application source must be restored before this repository can be used to build and flash the complete sensor node.
 
